@@ -1,0 +1,44 @@
+{
+  "name": "fifi-page-builder",
+  "version": "1.0.0",
+  "description": "Un page builder moderne pour WordPress avec React",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "start": "webpack serve --mode development",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "wordpress",
+    "page-builder",
+    "react",
+    "typescript"
+  ],
+  "author": "Infinity Web Studio",
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "@dnd-kit/core": "^6.1.0",
+    "@dnd-kit/sortable": "^8.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@types/wordpress__block-editor": "^11.5.8",
+    "@types/wordpress__components": "^23.0.11",
+    "@types/wordpress__element": "^2.20.5",
+    "@wordpress/scripts": "^27.3.0",
+    "css-loader": "^6.9.1",
+    "mini-css-extract-plugin": "^2.7.7",
+    "style-loader": "^3.3.4",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
+}

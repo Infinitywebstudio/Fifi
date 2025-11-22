@@ -1,0 +1,41 @@
+/* Fifi Frontend Styles */
+
+.fifi-page-content {
+  width: 100%;
+}
+
+.fifi-page-content * {
+  box-sizing: border-box;
+}
+
+/* Reset some default styles */
+.fifi-page-content h1,
+.fifi-page-content h2,
+.fifi-page-content h3,
+.fifi-page-content h4,
+.fifi-page-content h5,
+.fifi-page-content h6 {
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+}
+
+.fifi-page-content p {
+  margin: 0;
+  padding: 0;
+}
+
+.fifi-page-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fifi-page-content a {
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.fifi-page-content a:hover {
+  opacity: 0.8;
+}
