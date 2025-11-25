@@ -1,0 +1,140 @@
+.box-model-input-wrapper {
+  position: relative;
+  width: 250px;
+  margin: 12px auto;
+  padding: 20px 10px;
+}
+
+.box-model-visual {
+  display: block;
+  width: 100%;
+}
+
+.box-model-line {
+  stroke: #555;
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+.box-model-center-box {
+  stroke-width: 1;
+}
+
+.box-model-inputs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  padding: 20px 10px;
+}
+
+.box-model-input-field {
+  position: absolute;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box-model-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a0a0a0;
+  user-select: none;
+  pointer-events: all;
+  z-index: 2;
+  min-width: 12px;
+  text-align: center;
+  cursor: ew-resize;
+  transition: color 0.2s;
+}
+
+.box-model-label:hover {
+  color: #e0e0e0;
+}
+
+.box-model-input {
+  width: 60px;
+  height: 28px;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 11px;
+  text-align: center;
+  padding: 0 6px;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.box-model-input:hover {
+  border-color: #a0a0a0;
+}
+
+.box-model-input:focus {
+  outline: none;
+  border-color: #0d7fff;
+  background-color: #121212;
+}
+
+/* Remove spinner arrows from number input */
+.box-model-input::-webkit-outer-spin-button,
+.box-model-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.box-model-input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Position each input field */
+.box-model-top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+}
+
+.box-model-top .box-model-label {
+  order: -1;
+  margin-bottom: 4px;
+}
+
+.box-model-right {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  flex-direction: row;
+}
+
+.box-model-right .box-model-label {
+  order: 1;
+  margin-left: 6px;
+}
+
+.box-model-bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+}
+
+.box-model-bottom .box-model-label {
+  order: 1;
+  margin-top: 4px;
+}
+
+.box-model-left {
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  flex-direction: row;
+}
+
+.box-model-left .box-model-label {
+  order: -1;
+  margin-right: 6px;
+}
