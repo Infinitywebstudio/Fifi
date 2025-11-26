@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import BoxModelInput from './components/BoxModelInput'
+import UnitInput from './components/UnitInput'
 
 function App() {
   const [activeComponent, setActiveComponent] = useState<string>('welcome')
@@ -52,6 +53,12 @@ function App() {
     bottom: '',
     left: '',
   })
+
+  // Test state for UnitInput
+  const [widthValue, setWidthValue] = useState<number | ''>(100)
+  const [widthUnit, setWidthUnit] = useState<string>('px')
+  const [heightValue, setHeightValue] = useState<number | ''>(50)
+  const [heightUnit, setHeightUnit] = useState<string>('%')
 
   const handleMarginChange = (side: 'top' | 'right' | 'bottom' | 'left', value: number | '') => {
     setMarginValues((prev) => ({ ...prev, [side]: value }))
@@ -363,8 +370,69 @@ function App() {
             <div>
               <h2 className="text-2xl font-bold mb-4">Unit Input</h2>
               <p className="text-text-secondary mb-6">
-                Composant en cours de développement...
+                Composant de saisie avec label et sélection d'unité (px, %, rem, em, etc.).
               </p>
+
+              {/* Width Example with slider */}
+              <div className="bg-bg-secondary border border-border rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-semibold mb-4">Width (avec slider)</h3>
+                <UnitInput
+                  label="Width"
+                  value={widthValue}
+                  unit={widthUnit}
+                  onChange={setWidthValue}
+                  onUnitChange={setWidthUnit}
+                  showSlider={true}
+                  min={0}
+                  max={500}
+                />
+                <div className="mt-4 p-4 bg-bg-tertiary rounded-lg">
+                  <p className="text-xs text-text-muted mb-2">Valeur actuelle:</p>
+                  <code className="text-xs text-accent-blue">
+                    {widthValue !== '' ? `width: ${widthValue}${widthUnit};` : ''}
+                  </code>
+                </div>
+              </div>
+
+              {/* Height Example */}
+              <div className="bg-bg-secondary border border-border rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-semibold mb-4">Height (avec slider et min/max)</h3>
+                <UnitInput
+                  label="Height"
+                  value={heightValue}
+                  unit={heightUnit}
+                  onChange={setHeightValue}
+                  onUnitChange={setHeightUnit}
+                  units={['px', '%', 'vh', 'vw']}
+                  showSlider={true}
+                  min={10}
+                  max={200}
+                  step={5}
+                />
+                <div className="mt-4 p-4 bg-bg-tertiary rounded-lg">
+                  <p className="text-xs text-text-muted mb-2">Valeur actuelle:</p>
+                  <code className="text-xs text-accent-blue">
+                    {heightValue !== '' ? `height: ${heightValue}${heightUnit};` : ''}
+                  </code>
+                </div>
+              </div>
+
+              {/* Sans label */}
+              <div className="bg-bg-secondary border border-border rounded-lg p-6">
+                <h3 className="text-lg font-semibold mb-4">Sans label</h3>
+                <UnitInput
+                  value={widthValue}
+                  unit={widthUnit}
+                  onChange={setWidthValue}
+                  onUnitChange={setWidthUnit}
+                />
+                <div className="mt-4 p-4 bg-bg-tertiary rounded-lg">
+                  <p className="text-xs text-text-muted mb-2">Valeur actuelle:</p>
+                  <code className="text-xs text-accent-blue">
+                    {widthValue !== '' ? `${widthValue}${widthUnit}` : ''}
+                  </code>
+                </div>
+              </div>
             </div>
           )}
         </main>

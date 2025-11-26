@@ -1,0 +1,152 @@
+.unit-input-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Ligne 1: Label et Unité */
+.unit-input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unit-input-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a0a0a0;
+  flex-shrink: 0;
+}
+
+.unit-input-select {
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  color: #e0e0e0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 50px;
+  text-transform: uppercase;
+}
+
+.unit-input-select:hover {
+  border-color: #a0a0a0;
+}
+
+.unit-input-select:focus {
+  outline: none;
+  border-color: #0d7fff;
+  background-color: #121212;
+}
+
+/* Ligne 2: Slider et Valeur */
+.unit-input-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-input-field {
+  min-width: 50px;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  color: #e0e0e0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.unit-input-field:hover {
+  border-color: #a0a0a0;
+}
+
+.unit-input-field:focus {
+  outline: none;
+  border-color: #0d7fff;
+  background-color: #121212;
+}
+
+/* Remove spinner arrows from number input */
+.unit-input-field::-webkit-outer-spin-button,
+.unit-input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.unit-input-field[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Slider */
+
+.unit-input-slider {
+  width: 100%;
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Webkit (Chrome, Safari, Edge) */
+.unit-input-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  cursor: pointer;
+  border: 2px solid #0f0f0f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: background 0.2s;
+  margin-top: -5px; /* (14px - 4px) / 2 = 5px pour centrer */
+}
+
+.unit-input-slider::-webkit-slider-thumb:hover {
+  background: #0d7fff;
+}
+
+.unit-input-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #e0e0e0 var(--value-percent, 0%), #1a1a1a var(--value-percent, 0%));
+}
+
+/* Firefox */
+.unit-input-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  cursor: pointer;
+  border: 2px solid #0f0f0f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: background 0.2s;
+}
+
+.unit-input-slider::-moz-range-thumb:hover {
+  background: #0d7fff;
+}
+
+.unit-input-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #1a1a1a;
+}
+
+.unit-input-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #e0e0e0;
+}
